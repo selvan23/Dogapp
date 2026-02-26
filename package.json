@@ -1,39 +1,49 @@
 {
-  "name": "Dogapp",
-  "version": "0.0.1",
+  "name": "@dogapp/workspace",
+  "version": "1.0.0",
   "private": true,
+  "packageManager": "yarn@1.22.22",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
-    "android": "react-native run-android",
-    "ios": "react-native run-ios",
-    "lint": "eslint .",
-    "start": "react-native start",
-    "test": "jest"
-  },
-  "dependencies": {
-    "react": "19.0.0",
-    "react-native": "0.79.0"
+    "start": "yarn workspace @dogapp/mobile-app start",
+    "android": "yarn workspace @dogapp/mobile-app android",
+    "ios": "yarn workspace @dogapp/mobile-app ios",
+    "start:repack:host:ios": "yarn workspace @dogapp/mobile-app start:repack:ios",
+    "start:repack:host:android": "yarn workspace @dogapp/mobile-app start:repack:android",
+    "start:repack:feed:ios": "yarn workspace @dogapp/dog-feed-service start:repack:ios",
+    "start:repack:feed:android": "yarn workspace @dogapp/dog-feed-service start:repack:android",
+    "start:repack:dating:ios": "yarn workspace @dogapp/dog-dating-service start:repack:ios",
+    "start:repack:dating:android": "yarn workspace @dogapp/dog-dating-service start:repack:android",
+    "start:repack:shop:ios": "yarn workspace @dogapp/dog-shop-service start:repack:ios",
+    "start:repack:shop:android": "yarn workspace @dogapp/dog-shop-service start:repack:android",
+    "start:repack:health:ios": "yarn workspace @dogapp/dog-health-service start:repack:ios",
+    "start:repack:health:android": "yarn workspace @dogapp/dog-health-service start:repack:android",
+    "start:repack:ios": "concurrently -k -n host,feed,dating,shop,health -c cyan,green,yellow,magenta,blue \"yarn start:repack:host:ios\" \"yarn start:repack:feed:ios\" \"yarn start:repack:dating:ios\" \"yarn start:repack:shop:ios\" \"yarn start:repack:health:ios\"",
+    "start:repack:android": "concurrently -k -n host,feed,dating,shop,health -c cyan,green,yellow,magenta,blue \"yarn start:repack:host:android\" \"yarn start:repack:feed:android\" \"yarn start:repack:dating:android\" \"yarn start:repack:shop:android\" \"yarn start:repack:health:android\"",
+    "lint": "yarn workspaces run lint",
+    "test": "yarn workspaces run test",
+    "typecheck": "npx tsc --noEmit -p packages/shared-types/tsconfig.json && npx tsc --noEmit -p packages/shared-core/tsconfig.json && npx tsc --noEmit -p packages/shared-ui/tsconfig.json && npx tsc --noEmit -p packages/shared-features/tsconfig.json && npx tsc --noEmit -p packages/dog-feed-service/tsconfig.json && npx tsc --noEmit -p packages/dog-dating-service/tsconfig.json && npx tsc --noEmit -p packages/dog-shop-service/tsconfig.json && npx tsc --noEmit -p packages/dog-health-service/tsconfig.json && npx tsc --noEmit -p packages/mobile-app/tsconfig.json"
   },
   "devDependencies": {
+    "@callstack/repack": "5.1.2",
     "@babel/core": "^7.25.2",
-    "@babel/preset-env": "^7.25.3",
-    "@babel/runtime": "^7.25.0",
+    "@react-native/babel-preset": "0.79.0",
     "@react-native-community/cli": "18.0.0",
     "@react-native-community/cli-platform-android": "18.0.0",
     "@react-native-community/cli-platform-ios": "18.0.0",
-    "@react-native/babel-preset": "0.79.0",
-    "@react-native/eslint-config": "0.79.0",
     "@react-native/metro-config": "0.79.0",
-    "@react-native/typescript-config": "0.79.0",
-    "@types/jest": "^29.5.13",
+    "@swc/core": "1.11.11",
     "@types/react": "^19.0.0",
-    "@types/react-test-renderer": "^19.0.0",
-    "eslint": "^8.19.0",
-    "jest": "^29.6.3",
-    "prettier": "2.8.8",
-    "react-test-renderer": "19.0.0",
-    "typescript": "5.0.4"
-  },
-  "engines": {
-    "node": ">=18"
+    "concurrently": "9.1.2",
+    "eslint": "^8.57.1",
+    "eslint-plugin-import": "^2.31.0",
+    "babel-plugin-module-resolver": "^5.0.2",
+    "prettier": "^3.3.3",
+    "typescript": "5.6.3",
+    "webpack": "5.98.0",
+    "webpack-cli": "6.0.1",
+    "webpack-dev-server": "5.2.0"
   }
 }

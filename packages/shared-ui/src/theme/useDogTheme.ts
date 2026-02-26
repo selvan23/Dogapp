@@ -1,0 +1,1 @@
+export {useDogTheme} from './DogThemeProvider';

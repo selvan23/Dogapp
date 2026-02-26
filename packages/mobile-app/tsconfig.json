@@ -1,0 +1,4 @@
+{
+  "extends": "../shared-config/typescript/react-native-lib.json",
+  "include": ["src", "App.tsx", "index.js", "__tests__", "../../types/**/*.d.ts"]
+}

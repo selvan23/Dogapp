@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "typeRoots": ["./types", "./node_modules/@types"],
+    "baseUrl": ".",
+    "paths": {
+      "@dogapp/mobile-app/*": ["packages/mobile-app/src/*"],
+      "@dogapp/dog-feed-service": ["packages/dog-feed-service/src/index"],
+      "@dogapp/dog-dating-service": ["packages/dog-dating-service/src/index"],
+      "@dogapp/dog-shop-service": ["packages/dog-shop-service/src/index"],
+      "@dogapp/dog-health-service": ["packages/dog-health-service/src/index"],
+      "@dogapp/shared-ui": ["packages/shared-ui/src/index"],
+      "@dogapp/shared-core": ["packages/shared-core/src/index"],
+      "@dogapp/shared-features": ["packages/shared-features/src/index"],
+      "@dogapp/shared-types": ["packages/shared-types/src/index"]
+    }
+  }
+}

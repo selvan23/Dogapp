@@ -1,0 +1,38 @@
+name: dog-super-app-ci
+
+on:
+  pull_request:
+    paths:
+      - 'packages/**'
+      - '.github/workflows/ci.yml'
+      - 'package.json'
+      - 'tsconfig*.json'
+
+jobs:
+  lint-test-typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+      - run: yarn install --immutable
+      - run: yarn lint
+      - run: yarn test
+      - run: yarn typecheck
+
+  service-impact-build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [dog-feed-service, dog-dating-service, dog-shop-service, dog-health-service]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+      - run: yarn install --immutable
+      - run: yarn workspace @dogapp/${{ matrix.service }} lint
+      - run: yarn workspace @dogapp/${{ matrix.service }} test

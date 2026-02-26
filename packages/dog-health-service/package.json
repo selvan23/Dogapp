@@ -1,0 +1,30 @@
+{
+  "name": "@dogapp/dog-health-service",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@dogapp/shared-core": "1.0.0",
+    "@dogapp/shared-types": "1.0.0",
+    "@dogapp/shared-ui": "1.0.0",
+    "@react-navigation/native": "^7.1.17",
+    "@react-navigation/native-stack": "^7.3.21",
+    "react": "19.0.0",
+    "react-native": "0.79.0",
+    "react-native-safe-area-context": "^5.6.1",
+    "react-native-screens": "^4.18.0",
+    "react-native-vector-icons": "^10.2.0"
+  },
+  "scripts": {
+    "android": "react-native run-android",
+    "ios": "react-native run-ios",
+    "start": "react-native start --config ./metro.config.js",
+    "start:repack:ios": "webpack serve --config webpack.config.js --env platform=ios --env devServer=true --port 9004",
+    "start:repack:android": "webpack serve --config webpack.config.js --env platform=android --env devServer=true --port 9004",
+    "build:repack:ios": "webpack --config webpack.config.js --env platform=ios --env devServer=false",
+    "build:repack:android": "webpack --config webpack.config.js --env platform=android --env devServer=false",
+    "lint": "eslint src --ext .ts,.tsx",
+    "test": "echo 'no tests for dog-health-service'"
+  }
+}
